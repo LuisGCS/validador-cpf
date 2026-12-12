@@ -33,4 +33,24 @@ public class ValidadorCpf {
         int resto = soma % 11;
         return resto < 2 ? 0 : 11 - resto;
     }
+
+    public static boolean isValido(String cpf){
+        if(!temOnzeDigitos(cpf)){
+            return false;
+        }
+
+        if(todosDigitosIguais(cpf)){
+            return false;
+        }
+
+        String limpo = limpar(cpf);
+
+        int primeiroDigito = calcularDigito(limpo.substring(0, 9), 10);
+        int segundoDigito = calcularDigito(limpo.substring(0, 10), 11);
+
+        int digitoDez = Character.getNumericValue(limpo.charAt(9));
+        int digitoOnze = Character.getNumericValue(limpo.charAt(10));
+
+        return primeiroDigito == digitoDez && segundoDigito  == digitoOnze;
+    }
 }
